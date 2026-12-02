@@ -1,0 +1,24 @@
+[package]
+name = "mdui"
+version = "0.1.0"
+edition = "2024"
+description = "A terminal Markdown reader with a built-in pager"
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4.5", features = ["derive"] }
+crossterm = "0.29"
+merman-core = { version = "=0.8.0-alpha.3", default-features = false, features = ["full-config"] }
+mermansi = "0.1.6"
+percent-encoding = "2"
+serde_json = "1"
+shlex = "2"
+pulldown-cmark = "0.13"
+syntect = { version = "5.3.0", default-features = false, features = ["default-syntaxes", "default-themes", "regex-fancy"] }
+unicode-width = "0.2"
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
+
+[profile.release]
+lto = true
+strip = true
